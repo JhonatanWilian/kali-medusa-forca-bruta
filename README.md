@@ -3,7 +3,10 @@
 ## 1. Apresentação
 
 Este projeto foi desenvolvido como parte de um desafio prático da DIO. O objetivo foi estudar, em um laboratório controlado, reconhecimento de serviços, enumeração de usuários e testes de autenticação com Kali Linux, Medusa e máquinas vulneráveis.
+
 Foram documentados testes nos serviços FTP e SMB, além de uma tentativa de automação HTTP no DVWA. Todos os testes foram realizados em máquinas virtuais próprias, conectadas em uma rede isolada, para fins exclusivamente educacionais.
+
+> **Escopo:** execute estes procedimentos somente em sistemas próprios ou com autorização explícita. Não exponha Metasploitable 2 ou DVWA à internet. As capturas contêm credenciais de laboratório; revise ou oculte esses dados antes de tornar o repositório público.
 
 ## 2. Ferramentas utilizadas
 
@@ -25,7 +28,7 @@ O ambiente foi configurado com duas máquinas virtuais no VirtualBox:
 
 Foi utilizado um adaptador de rede **Host-Only**, mantendo a comunicação entre as VMs em uma rede isolada. O endereço registrado para o alvo foi `192.168.56.102`; confirme o IP atual antes de repetir os comandos.
 
-![Imagem 1 — VMs configuradas no VirtualBox](images/01-virtualbox-vms.png)
+![Imagem 1 — VMs configuradas no VirtualBox](imagens/01-virtualbox-vms.png)
 
 ## 4. Reconhecimento com Nmap
 
@@ -45,7 +48,7 @@ A captura registra os seguintes serviços:
 | 139 | NetBIOS-SSN/SMB |
 | 445 | SMB |
 
-![Imagem 2 — Resultado do Nmap e início dos testes FTP](images/02-nmap-e-medusa-ftp.png)
+![Imagem 2 — Resultado do Nmap e início dos testes FTP](imagens/02-nmap-e-medusa-ftp.png)
 
 ## 5. Teste de autenticação no FTP
 
@@ -57,7 +60,7 @@ medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6
 
 A saída do teste registrou uma autenticação aceita pelo FTP. A captura seguinte documenta a validação manual da sessão. As credenciais aparecem nas evidências e não são repetidas no texto.
 
-![Imagem 3 — Saída do Medusa e validação da autenticação FTP](images/03-validacao-ftp.png)
+![Imagem 3 — Saída do Medusa e validação da autenticação FTP](imagens/03-validacao-ftp.png)
 
 ## 6. Teste de autenticação HTTP com DVWA
 
@@ -65,11 +68,11 @@ O DVWA foi acessado no endereço `http://192.168.56.102/dvwa/login.php`. A captu
 
 As imagens também registram o formulário e uma sessão autenticada no DVWA. A sessão no navegador, por si só, não demonstra que o login foi obtido pela tentativa automatizada. Para repetir esse exercício, é necessário configurar o módulo HTTP conforme a versão do Medusa e validar o resultado manualmente no DVWA.
 
-![Imagem 4 — Tentativa HTTP com configuração inválida no Medusa](images/04-tentativa-dvwa-medusa.png)
+![Imagem 4 — Tentativa HTTP com configuração inválida no Medusa](imagens/04-tentativa-dvwa-medusa.png)
 
-![Imagem 5 — Formulário de login do DVWA](images/05-formulario-dvwa.png)
+![Imagem 5 — Formulário de login do DVWA](imagens/05-formulario-dvwa.png)
 
-![Imagem 6 — Página inicial do DVWA com sessão autenticada](images/06-dvwa-logado.png)
+![Imagem 6 — Página inicial do DVWA com sessão autenticada](imagens/06-dvwa-logado.png)
 
 ## 7. Enumeração SMB com Enum4linux
 
@@ -81,15 +84,15 @@ enum4linux -a 192.168.56.102 | tee enum4_output.txt
 
 As capturas registram informações do workgroup `WORKGROUP`, contas, usuários e identificadores SID. A leitura do arquivo gerado também aparece nas evidências; uma captura mostra a saída com códigos de cor e sequências de escape ao tentar visualizá-la.
 
-![Imagem 7 — Informações do workgroup e do servidor](images/07-enum4linux-workgroup.png)
+![Imagem 7 — Informações do workgroup e do servidor](imagens/07-enum4linux-workgroup.png)
 
-![Imagem 8 — Contas identificadas e seção de compartilhamentos](images/08-enum4linux-contas-e-shares.png)
+![Imagem 8 — Contas identificadas e seção de compartilhamentos](imagens/08-enum4linux-contas-e-shares.png)
 
-![Imagem 9 — Enumeração de usuários e identificadores SID](images/09-enum4linux-sids.png)
+![Imagem 9 — Enumeração de usuários e identificadores SID](imagens/09-enum4linux-sids.png)
 
-![Imagem 10 — Tentativa de leitura do arquivo de saída](images/10-leitura-saida-enum4linux.png)
+![Imagem 10 — Tentativa de leitura do arquivo de saída](imagens/10-leitura-saida-enum4linux.png)
 
-![Imagem 11 — Saída do Enum4linux com códigos de cor](images/11-saida-enum4linux-com-cores.png)
+![Imagem 11 — Saída do Enum4linux com códigos de cor](imagens/11-saida-enum4linux-com-cores.png)
 
 ## 8. Password spraying e consulta SMB
 
@@ -103,9 +106,9 @@ O nome `senhas_spay.txt` acima corresponde ao arquivo mostrado na captura. Confi
 
 A listagem de compartilhamentos com `smbclient` está documentada na última imagem. As credenciais exibidas são exclusivas do ambiente vulnerável de treinamento e não devem ser reutilizadas.
 
-![Imagem 12 — Tentativa de password spraying SMB com Medusa](images/12-medusa-smb-spraying.png)
+![Imagem 12 — Tentativa de password spraying SMB com Medusa](imagens/12-medusa-smb-spraying.png)
 
-![Imagem 13 — Compartilhamentos SMB consultados com smbclient](images/13-smbclient-shares.png)
+![Imagem 13 — Compartilhamentos SMB consultados com smbclient](imagens/13-smbclient-shares.png)
 
 ## 9. Medidas de prevenção
 
@@ -121,8 +124,10 @@ A listagem de compartilhamentos com `smbclient` está documentada na última ima
 ## 10. Conclusão
 
 A atividade permitiu praticar reconhecimento de serviços, enumeração SMB e testes controlados de autenticação em FTP e SMB. As capturas documentam as etapas e os resultados observados no laboratório.
+
 O exercício com DVWA também mostrou a importância de interpretar a saída das ferramentas com cuidado: a configuração HTTP registrada apresentou métodos inválidos, portanto não permite afirmar que o Medusa autenticou no DVWA. Em um teste de segurança, validar evidências e relatar limitações faz parte do resultado.
 
 ---
 
 **Projeto desenvolvido para fins educacionais — DIO.**
+
